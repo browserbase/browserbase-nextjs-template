@@ -75,7 +75,7 @@ async function getLiveViewUrl(sessionId: string): Promise<string> {
 async function createStagehandSession(source: string): Promise<StagehandSession> {
   const stagehand = new Stagehand({
     env: "BROWSERBASE",
-    model: "anthropic/claude-sonnet-4-5-20250929",
+    model: "anthropic/claude-sonnet-5-6",
     logger: console.log,
     disablePino: true,
   });
@@ -554,7 +554,7 @@ export async function POST(req: Request) {
           .join("\n\n---\n\n");
 
         const { object } = await generateObject({
-          model: anthropic("claude-sonnet-4-5-20250929"),
+          model: anthropic("claude-sonnet-5-6"),
           schema: ResearchSummarySchema,
           prompt: `Based on these research findings about "${query}", create a structured summary.
 
